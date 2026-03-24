@@ -1,0 +1,22 @@
+[project]
+name = "sistema_web"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncpg>=0.31.0",
+    "enums>=0.0.2",
+    "fastapi>=0.135.2",
+    "passlib[bcrypt]>=1.7.4",
+    "psycopg[binary]>=3.3.3",
+    "pydantic-settings>=2.13.1",
+    "python-dotenv>=1.2.2",
+    "python-jose[cryptography]>=3.5.0",
+    "python-multipart>=0.0.22",
+    "requests>=2.32.5",
+    "sqlalchemy>=2.0.48",
+    "sqlalchemy-utils>=0.42.1",
+    "uvicorn>=0.42.0",
+]

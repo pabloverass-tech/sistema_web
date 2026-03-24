@@ -1,0 +1,17 @@
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+uv init
+uv add fastapi
+
+instalando o postgress
+
+
+alembic revision --autogenerate -m "Migracao Inicial"
+// Imigracao Inicial
+
+python -m alembic upgrade head
+alembic upgrade head
+// Executa a Imigração no caso executa o banco de dados
+// 
+
+
+pip install requests
