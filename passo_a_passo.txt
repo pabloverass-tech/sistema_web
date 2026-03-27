@@ -5,7 +5,7 @@ uv add fastapi
 instalando o postgress
 
 
-alembic revision --autogenerate -m "Migracao Inicial"
+python -m alembic revision --autogenerate -m "Migracao Inicial"
 // Imigracao Inicial
 
 python -m alembic upgrade head

@@ -1,6 +1,21 @@
-from pydantic_settings import BaseSettings
+"""Configurações globais da aplicação.
+
+Usa BaseSettings para ler variáveis de ambiente automaticamente.
+"""
+
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
+    
+    """Modelo central de configuração da API."""
+
+    # Lê valores de `.env` quando existir.
+    model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8', extra='ignore')
+
+    app_name: str = 'Destack Autoescola API'
+    
     # Banco
     database_url: str
 
@@ -25,8 +40,12 @@ class Settings(BaseSettings):
     # CORS
     cors_allow_origins: str  # vamos tratar depois
 
-    class Config:
-        env_file = ".env"
+    model_config = SettingsConfigDict(
+        env_file=".env"
+    )
 
-# Instância única (global)
-settings = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    """Retorna configuração em cache para evitar recriação a cada request."""
+    return Settings()
+
